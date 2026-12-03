@@ -12,6 +12,7 @@ type Project = {
   gradient: string;
   emoji: string;
   source?: string;
+  demoUrl?: string;
 };
 
 const PROJECTS: Project[] = [
@@ -35,6 +36,7 @@ const PROJECTS: Project[] = [
   },
   {
     title: "SkillX",
+    demoUrl: "https://skillx-8o9.pages.dev",
     description: "An English–Sinhala platform where members find skill-exchange partners, arrange sessions, and chat.",
     tech: ["React Native", "Expo", "Supabase"],
     features: ["Bilingual discovery", "Exchange requests", "Private report attachments", "Moderator dashboard"],
@@ -62,6 +64,7 @@ const PROJECTS: Project[] = [
   },
   {
     title: "EduNova AI Pro",
+    demoUrl: "https://edunova-ai-pro-thuwans-projects.vercel.app",
     description: "A learning platform where institutes manage courses and students access lessons on web and mobile.",
     tech: ["Next.js", "FastAPI", "PostgreSQL", "Expo"],
     features: ["Institute enrollment", "Email verification", "Course materials", "Document-based AI tutor"],
@@ -223,6 +226,17 @@ export function Projects() {
                     ))}
                   </div>
 
+                  {p.demoUrl && (
+                    <a
+                      href={p.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${p.title} live demo (opens in a new tab)`}
+                      className="mt-5 inline-flex items-center rounded-lg bg-gradient-brand px-3 py-1.5 text-xs text-primary-foreground transition-transform hover:scale-105"
+                    >
+                      Live Demo
+                    </a>
+                  )}
                   {p.source && (
                     <a
                       href={p.source}
