@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, ExternalLink } from "lucide-react";
+import { Github } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 type Project = {
@@ -11,9 +11,83 @@ type Project = {
   category: "Web" | "Mobile" | "Research";
   gradient: string;
   emoji: string;
+  source?: string;
 };
 
 const PROJECTS: Project[] = [
+  {
+    title: "NexaPOS Pro",
+    description: "A point-of-sale system that records sales offline and syncs them when the connection returns.",
+    tech: ["React", "Electron", "Express", "SQLite"],
+    features: ["Offline checkout", "Two-way sync", "Credit settlement", "Refund tracking"],
+    category: "Web",
+    gradient: "from-sky-500/40 via-blue-500/30 to-indigo-500/40",
+    emoji: "🧾",
+  },
+  {
+    title: "Dengue Watch",
+    description: "A research dashboard comparing weekly dengue forecasts across 26 Sri Lankan reporting areas.",
+    tech: ["Python", "scikit-learn", "Expo", "SQLite"],
+    features: ["Nine ML models", "Two baselines", "Time-based validation", "Area-level forecasts"],
+    category: "Research",
+    gradient: "from-fuchsia-500/40 via-purple-500/30 to-violet-500/40",
+    emoji: "📊",
+  },
+  {
+    title: "SkillX",
+    description: "An English–Sinhala platform where members find skill-exchange partners, arrange sessions, and chat.",
+    tech: ["React Native", "Expo", "Supabase"],
+    features: ["Bilingual discovery", "Exchange requests", "Private report attachments", "Moderator dashboard"],
+    category: "Mobile",
+    gradient: "from-emerald-500/40 via-teal-500/30 to-cyan-500/40",
+    emoji: "🤝",
+  },
+  {
+    title: "Study Buddy",
+    description: "An Android study assistant that turns lecture PDFs into summaries with page references, quizzes, and flashcards.",
+    tech: ["Expo", "FastAPI", "Firestore", "Gemini"],
+    features: ["PDF questions", "Page references", "Saved study packs", "Quiz progress"],
+    category: "Mobile",
+    gradient: "from-rose-500/40 via-orange-500/30 to-amber-500/40",
+    emoji: "📖",
+  },
+  {
+    title: "Serendib Trails",
+    description: "A Sri Lankan discovery platform for finding venues, ordering food, and booking rooms.",
+    tech: ["React", "Express", "MongoDB", "Leaflet"],
+    features: ["Venue maps", "Room bookings", "Merchant order management", "Notification preferences"],
+    category: "Web",
+    gradient: "from-cyan-500/40 via-sky-500/30 to-blue-500/40",
+    emoji: "🗺️",
+  },
+  {
+    title: "EduNova AI Pro",
+    description: "A learning platform where institutes manage courses and students access lessons on web and mobile.",
+    tech: ["Next.js", "FastAPI", "PostgreSQL", "Expo"],
+    features: ["Institute enrollment", "Email verification", "Course materials", "Document-based AI tutor"],
+    category: "Web",
+    gradient: "from-violet-500/40 via-fuchsia-500/30 to-pink-500/40",
+    emoji: "🎒",
+  },
+  {
+    title: "GPA Tracker Premium",
+    description: "A mobile GPA tracker and research project comparing three classifiers on 100 simulated student profiles.",
+    tech: ["React Native", "Firestore", "Python", "scikit-learn"],
+    features: ["Semester GPA forecasts", "Study-note analysis", "Classifier comparison", "Feature importance"],
+    category: "Research",
+    gradient: "from-sky-500/40 via-blue-500/30 to-indigo-500/40",
+    emoji: "📈",
+  },
+  {
+    title: "AESTHETIC",
+    description: "A scoring prototype for Sri Lankan performing arts competitions that examines consistency across judges’ ratings.",
+    tech: ["JavaScript", "Chart.js", "Supabase"],
+    features: ["Weighted criteria", "Performer rankings", "Judge consistency", "Event management"],
+    category: "Research",
+    gradient: "from-fuchsia-500/40 via-purple-500/30 to-violet-500/40",
+    emoji: "🏅",
+    source: "https://github.com/Axel200110/AESTHETIC",
+  },
   {
     title: "Student Management System",
     description: "Full-stack platform for managing student records, enrollment, and grading.",
@@ -27,21 +101,6 @@ const PROJECTS: Project[] = [
     category: "Web",
     gradient: "from-sky-500/40 via-blue-500/30 to-indigo-500/40",
     emoji: "🎓",
-  },
-  {
-    title: "GPA Calculator Mobile App",
-    description: "Cross-platform mobile app for students to compute GPA and CGPA with insights.",
-    tech: ["React Native", "Expo"],
-    features: [
-      "GPA calculation",
-      "CGPA calculation",
-      "Degree classification",
-      "Dark mode",
-      "Charts and analytics",
-    ],
-    category: "Mobile",
-    gradient: "from-fuchsia-500/40 via-purple-500/30 to-violet-500/40",
-    emoji: "📱",
   },
   {
     title: "eLearning Platform",
@@ -80,20 +139,6 @@ const PROJECTS: Project[] = [
     category: "Mobile",
     gradient: "from-cyan-500/40 via-sky-500/30 to-blue-500/40",
     emoji: "🧠",
-  },
-  {
-    title: "Medalist Recommendation System",
-    description: "Research project for achievement-based event evaluation and recommendations.",
-    tech: ["Python", "Data Analysis"],
-    features: [
-      "Recommendation logic",
-      "Research-driven workflow",
-      "Automated evaluation",
-      "Result-focused output",
-    ],
-    category: "Research",
-    gradient: "from-violet-500/40 via-fuchsia-500/30 to-pink-500/40",
-    emoji: "🏅",
   },
 ];
 
@@ -178,20 +223,14 @@ export function Projects() {
                     ))}
                   </div>
 
-                  <div className="mt-5 flex gap-2">
+                  {p.source && (
                     <a
-                      href="#"
-                      className="inline-flex items-center gap-1.5 rounded-lg glass px-3 py-1.5 text-xs transition-colors hover:bg-white/10"
+                      href={p.source}
+                      className="mt-5 inline-flex items-center gap-1.5 rounded-lg glass px-3 py-1.5 text-xs transition-colors hover:bg-white/10"
                     >
                       <Github className="h-3.5 w-3.5" /> GitHub
                     </a>
-                    <a
-                      href="#"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-brand px-3 py-1.5 text-xs text-primary-foreground transition-transform hover:scale-105"
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" /> Live Demo
-                    </a>
-                  </div>
+                  )}
                 </div>
               </motion.article>
             ))}
