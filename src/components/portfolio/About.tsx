@@ -94,7 +94,7 @@ export function About() {
             </div>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-4 md:col-span-2 lg:auto-rows-min lg:content-center">
+          <div className="grid grid-cols-2 gap-4 md:col-span-2">
             {stats.map((s, i) => (
               <motion.div
                 key={s.label}
@@ -102,7 +102,7 @@ export function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="group relative overflow-hidden rounded-2xl glass p-5 transition-all lg:flex lg:min-h-28 lg:flex-col lg:items-center lg:justify-center lg:text-center hover:-translate-y-1 hover:glow-ring"
+                className="group relative overflow-hidden rounded-2xl glass p-5 transition-all lg:flex lg:flex-col lg:items-center lg:justify-center lg:text-center hover:-translate-y-1 hover:glow-ring"
               >
                 <div
                   className="absolute inset-0 -z-10 opacity-0 transition-opacity group-hover:opacity-100"
