@@ -58,6 +58,7 @@ const PROJECTS: Project[] = [
   },
   {
     title: "Serendib Trails",
+    demoUrl: "http://16.192.221.157:5000/",
     description: "A Sri Lankan discovery platform for finding venues, ordering food, and booking rooms.",
     tech: ["React", "Express", "MongoDB", "Leaflet"],
     features: ["Venue maps", "Room bookings", "Merchant order management", "Notification preferences"],
