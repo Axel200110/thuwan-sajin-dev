@@ -73,6 +73,13 @@ export function About() {
                 development, cloud technologies, and creating innovative digital solutions.
               </p>
 
+              <section aria-labelledby="education-heading" className="mt-6 border-t border-white/10 pt-5">
+                <h3 id="education-heading" className="font-display text-xl font-semibold">Education</h3>
+                <p className="mt-2 font-medium">BSc (Hons) in Computer Science</p>
+                <p className="mt-1 text-sm text-muted-foreground">SAEGIS Campus · Colombo, Sri Lanka</p>
+                <p className="mt-1 text-sm text-muted-foreground">Undergraduate · 2022 – Present</p>
+              </section>
+
               <div className="mt-8 flex flex-wrap gap-2">
                 {highlights.map((h) => (
                   <div
