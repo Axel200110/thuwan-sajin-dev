@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AESTHETIC · Performer Ranking Demo</title>
+<style>
+:root { color-scheme: dark; font: 100%/1.5 system-ui, sans-serif; background: #0e111c; color: #f0efff; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 68rem; margin: auto; padding: clamp(1.25rem,5vw,4rem); }
+a { color: #bcb6ff; }
+h1 { font-size: clamp(2rem,6vw,3.9rem); letter-spacing: -.06em; line-height: 1.08; margin: 1.5rem 0 .5rem; }
+h2 { font-size: 1.15rem; margin: 0 0 .7rem; }
+p { color: #c1c3da; }
+header p { max-width: 58ch; }
+.layout { display: grid; gap: 1rem; margin-top: 2rem; }
+@media (min-width: 52rem) { .layout { grid-template-columns: 1fr 1.2fr; align-items: start; } }
+section { background: #191d30; border: 1px solid #343952; border-radius: 1rem; padding: 1.25rem; }
+select, button, input { font: inherit; }
+select, button { color: inherit; background: #282d49; border: 1px solid #515879; border-radius: .55rem; padding: .55rem .75rem; }
+select { display: block; width: 100%; margin-top: .35rem; }
+label { display: block; }
+fieldset { margin: 1rem 0 0; padding: .6rem .75rem .8rem; border: 1px solid #424762; border-radius: .6rem; min-width: 0; }
+legend { font-weight: 650; }
+.judges { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; }
+input { width: 100%; padding: .35rem; margin-top: .3rem; border-radius: .35rem; border: 1px solid #515879; color: inherit; background: #111522; }
+button { cursor: pointer; margin-top: 1rem; }
+:focus-visible { outline: 2px solid #afa5ff; outline-offset: 3px; }
+ol { padding-left: 1.5rem; }
+li { padding: .6rem 0; border-bottom: 1px solid #343952; }
+.score { display: block; color: #c7bdff; font-weight: 700; }
+.small { font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="/#projects">Back to portfolio</a>
+<h1>AESTHETIC</h1>
+<p>Rank fictional performers for Sri Lankan arts events. Pick an event and change the judges’ scores to see how the rankings respond.</p>
+</header>
+<div class="layout">
+<section aria-labelledby="scores-title">
+<h2 id="scores-title">Judges’ scores</h2>
+<form id="demo">
+<label>Event
+<select id="event">
+<option value="dance">Kandyan Dance Showcase</option>
+<option value="baila">Baila Performance</option>
+</select>
+</label>
+<p class="small" id="criteria"></p>
+<div id="performers"></div>
+<button type="reset">Reset sample scores</button>
+</form>
+</section>
+<section aria-labelledby="ranking-title">
+<h2 id="ranking-title">Performer rankings</h2>
+<ol id="ranking"></ol>
+<p id="feedback" class="small" role="status"></p>
+<p class="small">The score combines skill match (60%), average judge score (30%), and experience (10%). This demo uses fictional data and illustrates the weighted scoring component of the research prototype.</p>
+</section>
+</div>
+</main>
+<script>
+const events = {
+  dance: ["Kandyan dance", "Choreography", "Stage presence"],
+  baila: ["Baila", "Sinhala diction", "Stage presence"],
+};
+const performers = [
+  {name: "Sample performer A", skills: ["Kandyan dance", "Choreography", "Stage presence"], years: 5, scores: [72, 75, 78]},
+  {name: "Sample performer B", skills: ["Baila", "Sinhala diction", "Stage presence"], years: 8, scores: [85, 88, 91]},
+  {name: "Sample performer C", skills: ["Kandyan dance", "Choreography", "Baila", "Sinhala diction", "Stage presence"], years: 3, scores: [70, 73, 76]},
+];
+const form = document.querySelector("#demo");
+const eventSelect = document.querySelector("#event");
+const ranking = document.querySelector("#ranking");
+const feedback = document.querySelector("#feedback");
+function scorePerformer(performer, requirements, scores) {
+  const match = requirements.filter(skill => performer.skills.includes(skill)).length / requirements.length;
+  const average = scores.reduce((total, score) => total + score, 0) / scores.length;
+  const experience = Math.min(Math.log10(performer.years + 1) / Math.log10(15), 1);
+  return 60 * match + 0.3 * average + 10 * experience;
+}
+const fields = performers.map(performer => {
+  const fieldset = document.createElement("fieldset");
+  const legend = document.createElement("legend");
+  legend.textContent = performer.name;
+  const judges = document.createElement("div");
+  judges.className = "judges";
+  fieldset.append(legend, judges);
+  const inputs = performer.scores.map((score, index) => {
+    const label = document.createElement("label");
+    label.textContent = "Judge " + (index + 1);
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.max = "100";
+    input.required = true;
+    input.defaultValue = score;
+    label.append(input);
+    judges.append(label);
+    return input;
+  });
+  document.querySelector("#performers").append(fieldset);
+  return inputs;
+});
+function updateRanking() {
+  const requirements = events[eventSelect.value];
+  document.querySelector("#criteria").textContent = "Event skills: " + requirements.join(", ");
+  if (fields.flat().some(input => !input.validity.valid)) {
+    feedback.textContent = "Enter all judge scores as whole numbers from 0 to 100.";
+    ranking.replaceChildren();
+    return;
+  }
+  const scores = performers.map((performer, index) => ({
+    name: performer.name,
+    value: scorePerformer(performer, requirements, fields[index].map(input => input.valueAsNumber)),
+  }));
+  scores.sort((first, second) => second.value - first.value);
+  ranking.replaceChildren(...scores.map(({name, value}) => {
+    const row = document.createElement("li");
+    const score = document.createElement("span");
+    score.className = "score";
+    score.textContent = value.toFixed(1) + " / 100";
+    row.append(name, score);
+    return row;
+  }));
+  feedback.textContent = scores[0].name + " leads the ranking.";
+}
+form.addEventListener("input", updateRanking);
+form.addEventListener("reset", () => setTimeout(updateRanking));
+form.addEventListener("submit", event => event.preventDefault());
+updateRanking();
+</script>
+</body>
+</html>
