@@ -13,11 +13,14 @@ type Project = {
   emoji: string;
   source?: string;
   demoUrl?: string;
+  demoLabel?: string;
 };
 
 const PROJECTS: Project[] = [
   {
     title: "NexaPOS Pro",
+    demoUrl: "/demos/nexapos-offline-demo.mp4",
+    demoLabel: "Watch Offline Demo",
     description: "A point-of-sale system that records sales offline and syncs them when the connection returns.",
     tech: ["React", "Electron", "Express", "SQLite"],
     features: ["Offline checkout", "Two-way sync", "Credit settlement", "Refund tracking"],
@@ -232,10 +235,10 @@ export function Projects() {
                       href={p.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Open ${p.title} live demo (opens in a new tab)`}
+                      aria-label={`${p.demoLabel ?? "Live Demo"} for ${p.title} (opens in a new tab)`}
                       className="mt-5 inline-flex items-center rounded-lg bg-gradient-brand px-3 py-1.5 text-xs text-primary-foreground transition-transform hover:scale-105"
                     >
-                      Live Demo
+                      {p.demoLabel ?? "Live Demo"}
                     </a>
                   )}
                   {p.source && (
