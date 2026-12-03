@@ -83,7 +83,7 @@ const PROJECTS: Project[] = [
   },
   {
     title: "AESTHETIC",
-    demoUrl: "/demos/aesthetic.html",
+    demoUrl: "https://chipper-dusk-5e5d36.netlify.app",
     description: "A scoring prototype for Sri Lankan performing arts competitions that examines consistency across judges’ ratings.",
     tech: ["JavaScript", "Chart.js", "Supabase"],
     features: ["Weighted criteria", "Performer rankings", "Judge consistency", "Event management"],
