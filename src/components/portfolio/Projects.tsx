@@ -30,7 +30,9 @@ const PROJECTS: Project[] = [
   },
   {
     title: "Dengue Watch",
-    description: "A research dashboard comparing weekly dengue forecasts across 26 Sri Lankan reporting areas.",
+    demoUrl: "/demos/dengue-watch-demo.mp4",
+    demoLabel: "Watch App Demo",
+    description: "A research dashboard comparing historical dengue reports and weekly model forecasts across 26 Sri Lankan reporting areas.",
     tech: ["Python", "scikit-learn", "Expo", "SQLite"],
     features: ["Nine ML models", "Two baselines", "Time-based validation", "Area-level forecasts"],
     category: "Research",
@@ -49,6 +51,8 @@ const PROJECTS: Project[] = [
   },
   {
     title: "Study Buddy",
+    demoUrl: "/demos/study-buddy-demo.mp4",
+    demoLabel: "Watch App Demo",
     description: "An Android study assistant that turns lecture PDFs into summaries with page references, quizzes, and flashcards.",
     tech: ["Expo", "FastAPI", "Firestore", "Gemini"],
     features: ["PDF questions", "Page references", "Saved study packs", "Quiz progress"],
@@ -78,6 +82,8 @@ const PROJECTS: Project[] = [
   },
   {
     title: "GPA Tracker Premium",
+    demoUrl: "/demos/gpa-tracker-demo.mp4",
+    demoLabel: "Watch App Demo",
     description: "A mobile GPA tracker and research project comparing three classifiers on 100 simulated student profiles.",
     tech: ["React Native", "Firestore", "Python", "scikit-learn"],
     features: ["Semester GPA forecasts", "Study-note analysis", "Classifier comparison", "Feature importance"],
@@ -132,7 +138,9 @@ const PROJECTS: Project[] = [
   },
   {
     title: "MCQ Learning App",
-    description: "Interactive educational mobile app for quiz-based learning and practice.",
+    demoUrl: "/demos/mcq-learning-demo.mp4",
+    demoLabel: "Watch App Demo",
+    description: "Mobile learning app with subject modules, timed MCQ assessments, and performance history.",
     tech: ["React Native", "Expo"],
     features: [
       "Interactive MCQs",
