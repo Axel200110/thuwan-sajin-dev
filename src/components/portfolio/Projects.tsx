@@ -122,6 +122,7 @@ const PROJECTS: Project[] = [
   },
   {
     title: "CineVault",
+    demoUrl: "https://cinevault-nine-alpha.vercel.app",
     description: "A movie and TV discovery platform for web and mobile, with TMDb-powered browsing, watchlists, and community reviews.",
     tech: ["Next.js", "Expo", "Supabase", "TMDb"],
     features: ["Movie and TV catalog", "TMDb search", "Personal watchlists", "Comments and reviews"],
