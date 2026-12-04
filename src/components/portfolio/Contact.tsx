@@ -1,67 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Github, Linkedin, Send, Phone } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 const EMAIL = "thuwanrajap076@gmail.com";
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`;
+const FORM_RETURN_URL = "https://thuwan-sajin-dev.vercel.app/?contact=sent#contact";
 
 export function Contact() {
-  const [sending, setSending] = useState(false);
-  const [status, setStatus] = useState<{ kind: "success" | "error"; text: string }>();
+  const [returnedFromForm, setReturnedFromForm] = useState(false);
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (sending) return;
-
-    const form = event.currentTarget;
-    const fields = new FormData(form);
-    const name = String(fields.get("name") || "").trim();
-    const email = String(fields.get("email") || "").trim();
-    const subject = String(fields.get("subject") || "").trim();
-    const message = String(fields.get("message") || "").trim();
-    if (!name || !email || !subject || !message) {
-      setStatus({ kind: "error", text: "Please complete all four fields." });
-      return;
-    }
-
-    setSending(true);
-    setStatus(undefined);
-    try {
-      const response = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        signal: AbortSignal.timeout(15_000),
-        body: JSON.stringify({
-          name,
-          email,
-          subject,
-          message,
-          _subject: "New portfolio message",
-          _honey: fields.get("_honey"),
-        }),
-      });
-      const result = await response.json();
-      if (typeof result.message === "string" && /activat/i.test(result.message)) {
-        setStatus({
-          kind: "error",
-          text: "This form is awaiting email confirmation. You can email me directly in the meantime.",
-        });
-      } else if (response.ok && (result.success === true || result.success === "true")) {
-        form.reset();
-        setStatus({ kind: "success", text: "Your message was submitted. Thank you!" });
-      } else {
-        throw new Error("The contact service did not accept the submission");
-      }
-    } catch {
-      setStatus({
-        kind: "error",
-        text: "I couldn't confirm your submission. Try again or email me directly.",
-      });
-    } finally {
-      setSending(false);
-    }
-  };
+  useEffect(() => {
+    setReturnedFromForm(new URLSearchParams(window.location.search).get("contact") === "sent");
+  }, []);
 
   return (
     <section id="contact" className="relative py-24">
@@ -98,12 +48,12 @@ export function Contact() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            onSubmit={handleSubmit}
             method="post"
             action={`https://formsubmit.co/${EMAIL}`}
-            aria-busy={sending}
             className="space-y-4 rounded-2xl glass p-6 md:col-span-3"
           >
+            <input type="hidden" name="_next" value={FORM_RETURN_URL} />
+            <input type="hidden" name="_subject" value="New portfolio message" />
             <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
             <div className="grid gap-4 md:grid-cols-2">
               <Field label="Name" name="name" />
@@ -129,17 +79,13 @@ export function Contact() {
             </div>
             <button
               type="submit"
-              disabled={sending}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-brand px-5 py-3 text-sm font-medium text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-[1.01] disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-brand px-5 py-3 text-sm font-medium text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-[1.01]"
             >
               <Send className="h-4 w-4" /> {sending ? "Sending…" : "Send Message"}
             </button>
-            {status && (
-              <p
-                role={status.kind === "error" ? "alert" : "status"}
-                className="text-sm text-muted-foreground"
-              >
-                {status.text}
+            {returnedFromForm && (
+              <p role="status" className="text-sm text-muted-foreground">
+                Thanks for reaching out.
               </p>
             )}
           </motion.form>
