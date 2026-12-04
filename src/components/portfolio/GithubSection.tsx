@@ -2,41 +2,14 @@ import { motion } from "framer-motion";
 import { Code2, Github, GitFork, Star } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { PROJECTS } from "./projectData";
-import { demoContributionRows } from "./githubActivity";
+import {
+  contributionCount,
+  contributionRows,
+  portfolioRepoStats,
+  profileStats,
+} from "./githubActivity";
 
 const profile = "https://github.com/Axel200110";
-
-// Public GitHub API snapshot, 4 December 2026.
-const repos = [
-  {
-    name: "AESTHETIC",
-    description: "Scoring and ranking prototype for performing arts competitions.",
-    language: "JavaScript",
-    stars: 0,
-    forks: 0,
-  },
-  {
-    name: "NovaPos",
-    description: "React and Vite point of sale project.",
-    language: "JavaScript",
-    stars: 0,
-    forks: 0,
-  },
-  {
-    name: "product-site",
-    description: "A full stack project with React and Node.js.",
-    language: "JavaScript",
-    stars: 0,
-    forks: 0,
-  },
-  {
-    name: "thuwan-sajin-dev",
-    description: "Source code for this developer portfolio.",
-    language: "TypeScript",
-    stars: 0,
-    forks: 0,
-  },
-];
 
 const languages = [
   { name: "JavaScript", level: 98, color: "bg-amber-400" },
@@ -55,12 +28,6 @@ const activityColors = [
   "bg-blue-500",
 ];
 
-const demoProfileStats = [
-  { value: "25+", label: "Repos" },
-  { value: "120+", label: "Stars" },
-  { value: "80+", label: "Followers" },
-];
-
 const privateProjectTitles = new Set([
   "Study Buddy",
   "GPA Tracker Premium",
@@ -68,13 +35,6 @@ const privateProjectTitles = new Set([
   "MindVault AI",
 ]);
 const privateProjects = PROJECTS.filter((project) => privateProjectTitles.has(project.title));
-
-const originalFigures = [
-  { name: "student-management-system", stars: 24, forks: 6 },
-  { name: "gpa-calculator-app", stars: 18, forks: 3 },
-  { name: "elearning-platform", stars: 12, forks: 2 },
-  { name: "medalist-recommendation-system", stars: 31, forks: 8 },
-];
 
 function Counts({ stars, forks }: { stars: number; forks: number }) {
   return (
@@ -98,7 +58,7 @@ export function GithubSection() {
         <SectionHeading
           eyebrow="GitHub"
           title="Open Source Activity"
-          description="Selected public repositories and projects with private source code."
+          description="My GitHub activity, portfolio source, and selected private projects."
         />
         <div className="grid gap-6 md:grid-cols-3">
           <div className="rounded-2xl glass p-6">
@@ -111,11 +71,8 @@ export function GithubSection() {
                 <p className="text-sm text-muted-foreground">Full Stack Developer</p>
               </div>
             </div>
-            <p className="mb-2 mt-5 text-xs font-medium text-muted-foreground">
-              Illustrative profile stats
-            </p>
-            <dl className="grid grid-cols-3 gap-2 text-center">
-              {demoProfileStats.map(({ label, value }) => (
+            <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
+              {profileStats.map(({ label, value }) => (
                 <div key={label} className="flex flex-col-reverse rounded-xl bg-white/5 px-1 py-2">
                   <dt className="text-[11px] text-muted-foreground">{label}</dt>
                   <dd className="font-bold text-gradient">{value}</dd>
@@ -133,23 +90,25 @@ export function GithubSection() {
           </div>
           <div className="min-w-0 rounded-2xl glass p-6 md:col-span-2">
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-semibold">Contributions preview</h3>
-              <span className="text-xs font-medium text-muted-foreground">Demo data</span>
+              <h3 className="font-semibold">Contributions</h3>
+              <span className="text-xs font-medium text-muted-foreground">
+                {contributionCount} in the last year
+              </span>
             </div>
             <div className="overflow-x-auto pb-2">
               <div
-                className="grid gap-0.5 sm:gap-1"
+                className="grid min-w-[370px] gap-0.5 lg:gap-1"
                 style={{
-                  gridTemplateColumns: `repeat(${demoContributionRows[0].length}, minmax(0, 1fr))`,
+                  gridTemplateColumns: `repeat(${contributionRows[0].length}, minmax(0, 1fr))`,
                 }}
                 role="img"
-                aria-label="Illustrative contribution grid using demo data"
+                aria-label="Public GitHub contribution calendar"
               >
-                {demoContributionRows.flatMap((row, day) =>
+                {contributionRows.flatMap((row, day) =>
                   Array.from(row, (level, week) => (
                     <span
                       key={`${week}-${day}`}
-                      className={`aspect-square rounded-[2px] ${activityColors[Number(level)]}`}
+                      className={`aspect-square rounded-[2px] ${activityColors[Number(level)] ?? ""}`}
                     />
                   )),
                 )}
@@ -200,41 +159,28 @@ export function GithubSection() {
             </article>
           ))}
         </div>
-        <h3 className="mt-8 font-display text-xl font-semibold">Public repositories</h3>
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {repos.map((repo) => (
-            <motion.a
-              key={repo.name}
-              href={`${profile}/${repo.name}`}
-              target="_blank"
-              rel="noreferrer"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="block rounded-2xl glass p-5 transition-all hover:-translate-y-0.5 hover:glow-ring"
-            >
-              <h3 className="flex items-center gap-2 text-sm font-semibold">
-                <Code2 className="h-4 w-4 text-[var(--brand-cyan)]" /> {repo.name}
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">{repo.description}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-                <span>{repo.language}</span>
-                <Counts stars={repo.stars} forks={repo.forks} />
-              </div>
-            </motion.a>
-          ))}
-        </div>
-        <details className="mt-4 rounded-2xl glass p-5 text-sm text-muted-foreground">
-          <summary className="cursor-pointer">Original layout figures (illustrative)</summary>
-          <ul className="mt-3 space-y-2">
-            {originalFigures.map((item) => (
-              <li key={item.name} className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span>{item.name}</span>
-                <Counts stars={item.stars} forks={item.forks} />
-              </li>
-            ))}
-          </ul>
-        </details>
+        <h3 className="mt-8 font-display text-xl font-semibold">Portfolio repository</h3>
+        <motion.a
+          href={`${profile}/thuwan-sajin-dev`}
+          target="_blank"
+          rel="noreferrer"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-4 block rounded-2xl glass p-5 transition-all hover:-translate-y-0.5 hover:glow-ring"
+        >
+          <h4 className="flex items-center gap-2 text-sm font-semibold">
+            <Code2 aria-hidden="true" className="h-4 w-4 text-[var(--brand-cyan)]" />{" "}
+            thuwan-sajin-dev
+          </h4>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Source code for this developer portfolio.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+            <span>TypeScript</span>
+            <Counts {...portfolioRepoStats} />
+          </div>
+        </motion.a>
       </div>
     </section>
   );
