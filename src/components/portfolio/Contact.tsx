@@ -81,7 +81,7 @@ export function Contact() {
               type="submit"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-brand px-5 py-3 text-sm font-medium text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-[1.01]"
             >
-              <Send className="h-4 w-4" /> {sending ? "Sending…" : "Send Message"}
+              <Send className="h-4 w-4" /> Send Message
             </button>
             {returnedFromForm && (
               <p role="status" className="text-sm text-muted-foreground">
