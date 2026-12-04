@@ -36,7 +36,7 @@ export function About() {
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeading eyebrow="About" title="Summary" />
 
-        <div className="grid gap-6 md:grid-cols-5">
+        <div className="grid gap-10 md:grid-cols-5">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -44,7 +44,7 @@ export function About() {
             transition={{ duration: 0.6 }}
             className="md:col-span-3"
           >
-            <div className="rounded-2xl glass p-4 sm:p-5">
+            <div className="rounded-2xl glass p-6">
               <div className="grid gap-4 sm:grid-cols-2">
                 <InfoPill
                   icon={Mail}
@@ -96,7 +96,7 @@ export function About() {
             </div>
           </motion.div>
 
-          <div className="grid auto-rows-min grid-cols-2 content-start gap-3 md:col-span-2">
+          <div className="grid grid-cols-2 gap-4 md:col-span-2">
             {stats.map((s, i) => (
               <motion.div
                 key={s.label}
@@ -104,7 +104,7 @@ export function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="group rounded-2xl glass p-4 transition-[transform,box-shadow] lg:min-h-24 lg:flex lg:flex-col lg:items-center lg:justify-center lg:text-center hover:-translate-y-1 hover:glow-ring"
+                className="group rounded-2xl glass p-5 transition-[transform,box-shadow] lg:flex lg:flex-col lg:items-center lg:justify-center lg:text-center hover:-translate-y-1 hover:glow-ring"
               >
                 <div className="text-3xl font-bold text-gradient group-hover:text-foreground group-active:text-foreground">
                   {s.value}

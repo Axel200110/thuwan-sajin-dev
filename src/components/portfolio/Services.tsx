@@ -49,7 +49,7 @@ export function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.06 }}
-              className="group relative overflow-hidden rounded-2xl glass p-4 sm:p-5 transition-all hover:-translate-y-1 hover:glow-ring"
+              className="group relative overflow-hidden rounded-2xl glass p-6 transition-all hover:-translate-y-1 hover:glow-ring"
             >
               <div className="mb-4 inline-grid h-12 w-12 place-items-center rounded-xl bg-gradient-brand text-primary-foreground shadow-[var(--shadow-glow)]">
                 <s.icon className="h-6 w-6" />

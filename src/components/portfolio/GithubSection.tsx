@@ -79,7 +79,7 @@ export function GithubSection() {
           description="My GitHub profile, portfolio source, and selected private projects."
         />
         <div className="grid gap-6 md:grid-cols-3">
-          <div className="rounded-2xl glass p-4 sm:p-5">
+          <div className="rounded-2xl glass p-6">
             <div className="flex items-center gap-3">
               <div className="grid h-12 w-12 place-items-center rounded-full bg-gradient-brand text-primary-foreground">
                 <Github className="h-6 w-6" />
@@ -106,7 +106,7 @@ export function GithubSection() {
               <Github aria-hidden="true" className="h-4 w-4" /> View profile
             </a>
           </div>
-          <div className="min-w-0 rounded-2xl glass p-4 sm:p-5 md:col-span-2">
+          <div className="min-w-0 rounded-2xl glass p-6 md:col-span-2">
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-semibold">Contributions</h3>
             </div>
@@ -148,7 +148,7 @@ export function GithubSection() {
         <h3 className="mt-8 font-display text-xl font-semibold">Private repository projects</h3>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {privateProjects.map((project) => (
-            <article key={project.title} className="rounded-2xl glass p-4">
+            <article key={project.title} className="rounded-2xl glass p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="flex items-center gap-2 text-sm font-semibold">
                   <Code2 aria-hidden="true" className="h-4 w-4 text-[var(--brand-cyan)]" />
@@ -184,7 +184,7 @@ export function GithubSection() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="block rounded-2xl glass p-4 transition-all hover:-translate-y-0.5 hover:glow-ring"
+              className="block rounded-2xl glass p-5 transition-all hover:-translate-y-0.5 hover:glow-ring"
             >
               <h4 className="flex items-center gap-2 text-sm font-semibold">
                 <Code2 aria-hidden="true" className="h-4 w-4 text-[var(--brand-cyan)]" />{" "}
