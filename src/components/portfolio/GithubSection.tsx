@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Code2, Github, GitFork, Star } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { PROJECTS } from "./projectData";
-import { activityStart, contributionRows } from "./githubActivity";
+import { demoContributionRows } from "./githubActivity";
 
 const profile = "https://github.com/Axel200110";
 
@@ -55,10 +55,10 @@ const activityColors = [
   "bg-blue-500",
 ];
 
-const profileStats = [
-  { value: 17, label: "Public repos" },
-  { value: 0, label: "Stars" },
-  { value: 0, label: "Followers" },
+const demoProfileStats = [
+  { value: "25+", label: "Repos" },
+  { value: "120+", label: "Stars" },
+  { value: "80+", label: "Followers" },
 ];
 
 const privateProjectTitles = new Set([
@@ -111,8 +111,11 @@ export function GithubSection() {
                 <p className="text-sm text-muted-foreground">Full Stack Developer</p>
               </div>
             </div>
-            <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
-              {profileStats.map(({ label, value }) => (
+            <p className="mb-2 mt-5 text-xs font-medium text-muted-foreground">
+              Illustrative profile stats
+            </p>
+            <dl className="grid grid-cols-3 gap-2 text-center">
+              {demoProfileStats.map(({ label, value }) => (
                 <div key={label} className="flex flex-col-reverse rounded-xl bg-white/5 px-1 py-2">
                   <dt className="text-[11px] text-muted-foreground">{label}</dt>
                   <dd className="font-bold text-gradient">{value}</dd>
@@ -127,36 +130,28 @@ export function GithubSection() {
             >
               <Github aria-hidden="true" className="h-4 w-4" /> View profile
             </a>
-            <p className="mt-3 text-xs text-muted-foreground">GitHub snapshot · 4 December 2026</p>
           </div>
           <div className="min-w-0 rounded-2xl glass p-6 md:col-span-2">
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-semibold">Contributions</h3>
-              <span className="text-xs text-muted-foreground">
-                Last 12 months · 100 contributions
-              </span>
+              <h3 className="font-semibold">Contributions preview</h3>
+              <span className="text-xs font-medium text-muted-foreground">Demo data</span>
             </div>
             <div className="overflow-x-auto pb-2">
               <div
-                className="grid min-w-[370px] gap-0.5 lg:gap-1"
+                className="grid gap-0.5 sm:gap-1"
                 style={{
-                  gridTemplateColumns: `repeat(${contributionRows[0].length}, minmax(0, 1fr))`,
+                  gridTemplateColumns: `repeat(${demoContributionRows[0].length}, minmax(0, 1fr))`,
                 }}
                 role="img"
-                aria-label="GitHub contribution calendar ending 4 December 2026. Dark to bright blue indicates higher activity."
+                aria-label="Illustrative contribution grid using demo data"
               >
-                {contributionRows.flatMap((row, day) =>
-                  Array.from(row, (level, week) => {
-                    const date = new Date(activityStart);
-                    date.setUTCDate(date.getUTCDate() + week * 7 + day);
-                    return (
-                      <span
-                        key={`${week}-${day}`}
-                        title={level === "-" ? undefined : date.toISOString().slice(0, 10)}
-                        className={`aspect-square rounded-[2px] ${activityColors[Number(level)] ?? ""}`}
-                      />
-                    );
-                  }),
+                {demoContributionRows.flatMap((row, day) =>
+                  Array.from(row, (level, week) => (
+                    <span
+                      key={`${week}-${day}`}
+                      className={`aspect-square rounded-[2px] ${activityColors[Number(level)]}`}
+                    />
+                  )),
                 )}
               </div>
             </div>
