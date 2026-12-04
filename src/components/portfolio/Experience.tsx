@@ -1,36 +1,85 @@
 import { motion } from "framer-motion";
+import {
+  Activity,
+  BookOpen,
+  Briefcase,
+  Calculator,
+  ClipboardList,
+  Film,
+  GraduationCap,
+  LibraryBig,
+  MapPin,
+  Receipt,
+  Trophy,
+} from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 const ITEMS = [
   {
     year: "2024",
+    icon: Briefcase,
     title: "Software Engineer Intern - Ceylon Academy",
     text: "Built practical web solutions during a six-month internship and strengthened full-stack development skills.",
   },
   {
     year: "2025",
+    icon: Calculator,
     title: "GPA Calculator Mobile App",
     text: "Created a React Native app for GPA and CGPA calculations with a clean mobile-first experience.",
   },
   {
     year: "2025",
+    icon: Film,
     title: "Movie and Music Streaming Platforms",
     text: "Designed responsive entertainment platforms focused on modern layouts and media-rich user flows.",
   },
   {
     year: "2025",
+    icon: Trophy,
     title: "MCQ Learning App and Medalist Recommendation System",
     text: "Delivered an educational mobile app and a research-based recommendation system for achievement analysis.",
   },
   {
     year: "Recent",
+    icon: ClipboardList,
     title: "Attendly",
     text: "Built a smart attendance app with a responsive teacher dashboard, student views, QR sessions, and reports.",
   },
   {
     year: "Recent",
+    icon: LibraryBig,
     title: "MindVault AI",
     text: "Created a mobile knowledge vault for notes, documents, voice memos, and study workflows.",
+  },
+  {
+    year: "Featured Project",
+    icon: Receipt,
+    title: "NexaPOS Pro",
+    text: "Built offline checkout for Windows, with local SQLite transactions that sync when the connection returns.",
+  },
+  {
+    year: "Featured Project",
+    icon: BookOpen,
+    title: "Study Buddy",
+    text: "Built a study assistant that turns lecture PDFs into quizzes, flashcards, summaries, and answers with page references.",
+  },
+  {
+    year: "Featured Project",
+    icon: MapPin,
+    title: "Serendib Trails",
+    text: "Developed venue discovery, food ordering, and room booking flows for customers and merchants.",
+  },
+  {
+    year: "Featured Research",
+    icon: Activity,
+    title: "Dengue Watch",
+    text: "Compared weekly forecasting models and baselines across 26 Sri Lankan reporting areas.",
+  },
+  {
+    year: "2026",
+    icon: GraduationCap,
+    title: "BSc (Hons) in Computer Science - SAEGIS Campus",
+    text: "Graduated on 19 November 2026 with First Class Honours and the Gold Medal for Best Academic Performance in the Batch.",
   },
 ];
 
@@ -43,11 +92,11 @@ export function Experience() {
         <div className="relative">
           <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-transparent via-white/20 to-transparent md:left-1/2" />
           <ul className="space-y-10">
-            {ITEMS.map((it, i) => {
+            {ITEMS.map(({ icon: Icon, ...it }, i) => {
               const left = i % 2 === 0;
               return (
                 <motion.li
-                  key={i}
+                  key={it.title}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -63,8 +112,8 @@ export function Experience() {
                     <h3 className="mt-2 font-display text-lg font-semibold">{it.title}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{it.text}</p>
                   </div>
-                  <span className="absolute left-2 top-2 grid h-5 w-5 place-items-center rounded-full bg-background ring-2 ring-[var(--brand-purple)] md:left-1/2 md:-translate-x-1/2">
-                    <span className="h-2 w-2 rounded-full bg-gradient-brand" />
+                  <span className="absolute left-0 top-0 grid h-8 w-8 place-items-center rounded-xl bg-gradient-brand text-primary-foreground shadow-[var(--shadow-glow)] md:left-1/2 md:-translate-x-1/2">
+                    <Icon aria-hidden="true" className="h-4 w-4" />
                   </span>
                   <div className={left ? "md:order-2" : ""} />
                 </motion.li>

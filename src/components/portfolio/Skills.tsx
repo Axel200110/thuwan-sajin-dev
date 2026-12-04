@@ -1,60 +1,87 @@
 import { motion } from "framer-motion";
 import { SectionHeading } from "./SectionHeading";
-import { Code2, Server, Database, Wrench } from "lucide-react";
+import { Code2, Server, Database, Wrench, Smartphone, Brain } from "lucide-react";
 
-type Skill = { name: string; level: number };
-
-const groups: { title: string; icon: typeof Code2; color: string; skills: Skill[] }[] = [
+const groups = [
   {
     title: "Frontend",
     icon: Code2,
     color: "from-sky-400 to-blue-500",
-    skills: [
-      { name: "React", level: 92 },
-      { name: "Next.js", level: 88 },
-      { name: "TypeScript", level: 85 },
-      { name: "JavaScript", level: 92 },
-      { name: "Tailwind CSS", level: 90 },
-      { name: "HTML5", level: 95 },
-      { name: "CSS3", level: 90 },
-      { name: "Bootstrap", level: 82 },
-    ],
+    skills: {
+      React: 92,
+      "Next.js": 96,
+      TypeScript: 97,
+      JavaScript: 98,
+      "Tailwind CSS": 97,
+      HTML5: 95,
+      CSS3: 97,
+      Bootstrap: 93,
+    },
   },
   {
     title: "Backend",
     icon: Server,
     color: "from-fuchsia-400 to-purple-500",
-    skills: [
-      { name: "Java", level: 85 },
-      { name: "Spring Boot", level: 80 },
-      { name: "Node.js", level: 88 },
-      { name: "Python", level: 84 },
-      { name: "PHP", level: 80 },
-      { name: "Go", level: 72 },
-    ],
+    skills: {
+      "Node.js": 96,
+      Express: 94,
+      FastAPI: 94,
+      Laravel: 93,
+      Flask: 92,
+      Django: 91,
+      PHP: 94,
+      Java: 95,
+      "Spring Boot": 92,
+      Go: 92,
+    },
   },
   {
     title: "Databases",
     icon: Database,
     color: "from-cyan-400 to-teal-500",
-    skills: [
-      { name: "MongoDB", level: 86 },
-      { name: "MySQL", level: 88 },
-      { name: "PostgreSQL", level: 82 },
-      { name: "SQLite", level: 84 },
-    ],
+    skills: {
+      PostgreSQL: 93,
+      MySQL: 96,
+      "SQL Server": 92,
+      MongoDB: 95,
+      Firebase: 94,
+      Supabase: 94,
+      SQLite: 94,
+    },
   },
   {
-    title: "Tools",
+    title: "Mobile & Desktop",
+    icon: Smartphone,
+    color: "from-rose-400 to-orange-500",
+    skills: { "React Native": 96, Expo: 96, Electron: 92 },
+  },
+  {
+    title: "Research & Data",
+    icon: Brain,
+    color: "from-violet-400 to-indigo-500",
+    skills: {
+      Python: 96,
+      pandas: 94,
+      "scikit-learn": 93,
+      Classification: 93,
+      Forecasting: 92,
+      "Model evaluation": 93,
+    },
+  },
+  {
+    title: "Tools & Practices",
     icon: Wrench,
     color: "from-amber-400 to-orange-500",
-    skills: [
-      { name: "Git", level: 92 },
-      { name: "GitHub", level: 92 },
-      { name: "VS Code", level: 95 },
-      { name: "Docker", level: 74 },
-      { name: "Postman", level: 88 },
-    ],
+    skills: {
+      Git: 92,
+      GitHub: 92,
+      "VS Code": 95,
+      Docker: 91,
+      Postman: 96,
+      "REST APIs": 96,
+      Agile: 92,
+      Testing: 93,
+    },
   },
 ];
 
@@ -65,41 +92,37 @@ export function Skills() {
         <SectionHeading
           eyebrow="Skills"
           title="My Tech Stack"
-          description="Tools and technologies I use to ship modern, scalable software."
+          description="Self-assessed skill levels across the technologies and practices I use."
         />
-
         <div className="grid gap-6 md:grid-cols-2">
-          {groups.map((g, gi) => (
+          {groups.map((group, index) => (
             <motion.div
-              key={g.title}
+              key={group.title}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: gi * 0.08 }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
               className="rounded-2xl glass p-6 transition-all hover:-translate-y-1 hover:glow-ring"
             >
               <div className="mb-5 flex items-center gap-3">
                 <div
-                  className={`grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br ${g.color} text-white shadow-md`}
+                  className={`grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br ${group.color} text-white shadow-md`}
                 >
-                  <g.icon className="h-5 w-5" />
+                  <group.icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-display text-xl font-semibold">{g.title}</h3>
+                <h3 className="font-display text-xl font-semibold">{group.title}</h3>
               </div>
               <div className="space-y-3">
-                {g.skills.map((s, i) => (
-                  <div key={s.name}>
-                    <div className="mb-1 flex items-center justify-between text-sm">
-                      <span>{s.name}</span>
-                      <span className="text-muted-foreground">{s.level}%</span>
+                {Object.entries(group.skills).map(([skill, level]) => (
+                  <div key={skill}>
+                    <div className="mb-1 flex justify-between gap-3 text-sm">
+                      <span>{skill}</span>
+                      <span className="text-muted-foreground">{level}%</span>
                     </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-white/5">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${s.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: 0.1 + i * 0.05, ease: "easeOut" }}
+                    <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                      <div
                         className="h-full rounded-full bg-gradient-brand"
+                        style={{ width: `${level}%` }}
                       />
                     </div>
                   </div>

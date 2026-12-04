@@ -1,55 +1,19 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  Mail,
-  MapPin,
-  Github,
-  Linkedin,
-  Send,
-  CheckCircle2,
-  Phone,
-  Loader2,
-  AlertCircle,
-} from "lucide-react";
+import { Mail, MapPin, Github, Linkedin, Send, Phone } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
-const GITHUB_URL = "https://github.com/Axel200110";
-const LINKEDIN_URL = "https://www.linkedin.com/in/thuwan-dev/";
-const EMAIL_URL = "mailto:thuwanrajap076@gmail.com";
-const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE";
+const EMAIL = "thuwanrajap076@gmail.com";
 
 export function Contact() {
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    setSending(true);
-    setSent(false);
-    setError(null);
-    const formData = new FormData(form);
-    formData.append("access_key", WEB3FORMS_KEY);
-    formData.append("from_name", "Portfolio Contact Form");
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await res.json();
-      if (data.success) {
-        setSent(true);
-        form.reset();
-        setTimeout(() => setSent(false), 5000);
-      } else {
-        setError(data.message || "Something went wrong. Please try again.");
-      }
-    } catch {
-      setError("Unable to reach the email server. Check your connection.");
-    } finally {
-      setSending(false);
-    }
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const name = String(fields.get("name") || "").trim();
+    const email = String(fields.get("email") || "").trim();
+    const subject = String(fields.get("subject") || "").trim();
+    const message = String(fields.get("message") || "").trim();
+    const body = `From: ${name}\nReply to: ${email}\n\n${message}`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -68,17 +32,11 @@ export function Contact() {
             className="space-y-4 md:col-span-2"
           >
             <InfoRow icon={MapPin} label="Location" value="Sri Lanka" />
-            <InfoRow icon={Mail} label="Email" value="thuwanrajap076@gmail.com" href={EMAIL_URL} />
+            <InfoRow icon={Mail} label="Email" value={EMAIL} href={`mailto:${EMAIL}`} />
             <InfoRow icon={Phone} label="Phone" value="0789479949" href="tel:+94789479949" />
-            <InfoRow icon={Github} label="GitHub" value="github.com/Axel200110" href={GITHUB_URL} />
-            <InfoRow
-              icon={Linkedin}
-              label="LinkedIn"
-              value="linkedin.com/in/thuwan-dev"
-              href={LINKEDIN_URL}
-            />
+            <InfoRow icon={Github} label="GitHub" value="github.com/Axel200110" href="https://github.com/Axel200110" />
+            <InfoRow icon={Linkedin} label="LinkedIn" value="linkedin.com/in/thuwan-dev" href="https://www.linkedin.com/in/thuwan-dev/" />
           </motion.div>
-
           <motion.form
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -92,12 +50,7 @@ export function Contact() {
             </div>
             <Field label="Subject" name="subject" />
             <div>
-              <label
-                className="mb-1.5 block text-xs font-medium text-muted-foreground"
-                htmlFor="message"
-              >
-                Message
-              </label>
+              <label className="mb-1.5 block text-xs font-medium text-muted-foreground" htmlFor="message">Message</label>
               <textarea
                 id="message"
                 name="message"
@@ -107,33 +60,12 @@ export function Contact() {
                 placeholder="Tell me about your project..."
               />
             </div>
-
-            {error && (
-              <div className="flex items-center gap-2 rounded-xl bg-red-500/10 border border-red-500/20 p-3 text-xs text-red-400">
-                <AlertCircle className="h-4 w-4 shrink-0" />
-                <span>{error}</span>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={sending}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-brand px-5 py-3 text-sm font-medium text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-[1.01] disabled:opacity-75 disabled:cursor-not-allowed"
-            >
-              {sending ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Sending…
-                </>
-              ) : sent ? (
-                <>
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Sent successfully!
-                </>
-              ) : (
-                <>
-                  <Send className="h-4 w-4" /> Send Message
-                </>
-              )}
+            <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-brand px-5 py-3 text-sm font-medium text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-[1.01]">
+              <Send className="h-4 w-4" /> Open Email Draft
             </button>
+            <p className="text-xs text-muted-foreground">
+              Your email app will open with a draft. Press Send there to deliver your message.
+            </p>
           </motion.form>
         </div>
       </div>
@@ -144,9 +76,7 @@ export function Contact() {
 function Field({ label, name, type = "text" }: { label: string; name: string; type?: string }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-muted-foreground" htmlFor={name}>
-        {label}
-      </label>
+      <label className="mb-1.5 block text-xs font-medium text-muted-foreground" htmlFor={name}>{label}</label>
       <input
         id={name}
         name={name}
@@ -159,22 +89,10 @@ function Field({ label, name, type = "text" }: { label: string; name: string; ty
   );
 }
 
-function InfoRow({
-  icon: Icon,
-  label,
-  value,
-  href,
-}: {
-  icon: typeof Mail;
-  label: string;
-  value: string;
-  href?: string;
-}) {
+function InfoRow({ icon: Icon, label, value, href }: { icon: typeof Mail; label: string; value: string; href?: string }) {
   const inner = (
     <div className="flex items-center gap-4 rounded-2xl glass p-4 transition-colors hover:bg-white/10">
-      <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-brand text-primary-foreground">
-        <Icon className="h-5 w-5" />
-      </div>
+      <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-brand text-primary-foreground"><Icon className="h-5 w-5" /></div>
       <div>
         <div className="text-xs uppercase tracking-wide text-muted-foreground">{label}</div>
         <div className="text-sm font-medium">{value}</div>

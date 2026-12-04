@@ -25,7 +25,7 @@ const highlights = [
 
 const stats = [
   { value: "6", label: "Months Internship" },
-  { value: "6+", label: "Featured Projects" },
+  { value: "12", label: "Featured Projects" },
   { value: "20+", label: "Technologies Used" },
   { value: "3", label: "Certifications" },
 ];
@@ -58,26 +58,28 @@ export function About() {
               </div>
 
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Passionate and detail-oriented Full-Stack Developer with experience in developing
-                modern web and mobile applications using React, Next.js, Node.js, PHP, Java, Python,
-                and Go. Skilled in building scalable systems including student management platforms,
-                GPA calculator applications, eLearning systems, streaming platforms, and
-                research-based software solutions. Experienced in frontend and backend development,
-                database management, REST API integration, and mobile app development using React
-                Native and Expo.
+                Passionate and detail-oriented Full-Stack Developer and First Class Honours
+                Computer Science graduate. I build web, mobile, and desktop applications using
+                React, Next.js, Node.js, PHP, Java, Python, and Go. My projects include attendance
+                and learning platforms, GPA tracking and forecasting, media discovery, and
+                research software. My experience spans frontend and backend development, database
+                management, REST API integration, and mobile development with React Native and Expo.
               </p>
 
               <p className="mt-4 text-muted-foreground">
-                Strong understanding of the Software Development Life Cycle (SDLC), Agile
-                methodologies, and modern UI and UX practices. Enthusiastic about full-stack
-                development, cloud technologies, and creating innovative digital solutions.
+                During my six-month software engineering internship, I worked across the software
+                development life cycle, from requirements and development to testing, deployment,
+                and user support. I use Agile practices and care about usable interfaces. I'm
+                interested in cloud technologies and building software that solves practical problems.
               </p>
 
               <section aria-labelledby="education-heading" className="mt-6 border-t border-white/10 pt-5">
                 <h3 id="education-heading" className="font-display text-xl font-semibold">Education</h3>
                 <p className="mt-2 font-medium">BSc (Hons) in Computer Science</p>
-                <p className="mt-1 text-sm text-muted-foreground">SAEGIS Campus · Colombo, Sri Lanka</p>
-                <p className="mt-1 text-sm text-muted-foreground">Undergraduate · 2022 – Present</p>
+                <p className="mt-1 text-sm text-muted-foreground">SAEGIS Campus, Colombo, Sri Lanka</p>
+                <p className="mt-1 text-sm text-muted-foreground">First Class Honours</p>
+                <p className="mt-1 text-sm text-muted-foreground">Gold Medalist &ndash; Best Academic Performance in the Batch</p>
+                <p className="mt-1 text-sm text-muted-foreground">Graduated 19 November 2026 &middot; 2022&ndash;2026</p>
               </section>
 
               <div className="mt-8 flex flex-wrap gap-2">
