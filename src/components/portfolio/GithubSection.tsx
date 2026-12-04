@@ -2,12 +2,7 @@ import { motion } from "framer-motion";
 import { Code2, Github, GitFork, Star } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { PROJECTS } from "./projectData";
-import {
-  contributionCount,
-  contributionRows,
-  portfolioRepoStats,
-  profileStats,
-} from "./githubActivity";
+import { demoContributionRows, portfolioRepoStats, sampleProfileStats } from "./githubActivity";
 
 const profile = "https://github.com/Axel200110";
 
@@ -58,7 +53,7 @@ export function GithubSection() {
         <SectionHeading
           eyebrow="GitHub"
           title="Open Source Activity"
-          description="My GitHub activity, portfolio source, and selected private projects."
+          description="My GitHub profile, portfolio source, and selected private projects."
         />
         <div className="grid gap-6 md:grid-cols-3">
           <div className="rounded-2xl glass p-6">
@@ -72,7 +67,7 @@ export function GithubSection() {
               </div>
             </div>
             <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
-              {profileStats.map(({ label, value }) => (
+              {sampleProfileStats.map(({ label, value }) => (
                 <div key={label} className="flex flex-col-reverse rounded-xl bg-white/5 px-1 py-2">
                   <dt className="text-[11px] text-muted-foreground">{label}</dt>
                   <dd className="font-bold text-gradient">{value}</dd>
@@ -91,20 +86,16 @@ export function GithubSection() {
           <div className="min-w-0 rounded-2xl glass p-6 md:col-span-2">
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-semibold">Contributions</h3>
-              <span className="text-xs font-medium text-muted-foreground">
-                {contributionCount} in the last year
-              </span>
             </div>
             <div className="overflow-x-auto pb-2">
               <div
-                className="grid min-w-[370px] gap-0.5 lg:gap-1"
+                className="grid gap-0.5 sm:gap-1"
                 style={{
-                  gridTemplateColumns: `repeat(${contributionRows[0].length}, minmax(0, 1fr))`,
+                  gridTemplateColumns: `repeat(${demoContributionRows[0].length}, minmax(0, 1fr))`,
                 }}
-                role="img"
-                aria-label="Public GitHub contribution calendar"
+                aria-hidden="true"
               >
-                {contributionRows.flatMap((row, day) =>
+                {demoContributionRows.flatMap((row, day) =>
                   Array.from(row, (level, week) => (
                     <span
                       key={`${week}-${day}`}
