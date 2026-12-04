@@ -6,6 +6,29 @@ import { demoContributionRows, portfolioRepoStats, sampleProfileStats } from "./
 
 const profile = "https://github.com/Axel200110";
 
+const publicRepositories = [
+  {
+    name: "AESTHETIC",
+    description: "Scoring and ranking prototype for performing arts competitions.",
+    language: "JavaScript",
+    stars: 0,
+    forks: 0,
+  },
+  {
+    name: "NovaPos",
+    description: "React and Vite point of sale project.",
+    language: "JavaScript",
+    stars: 0,
+    forks: 0,
+  },
+  {
+    name: "thuwan-sajin-dev",
+    description: "Source code for this developer portfolio.",
+    language: "TypeScript",
+    ...portfolioRepoStats,
+  },
+];
+
 const languages = [
   { name: "JavaScript", level: 98, color: "bg-amber-400" },
   { name: "TypeScript", level: 97, color: "bg-sky-400" },
@@ -150,28 +173,31 @@ export function GithubSection() {
             </article>
           ))}
         </div>
-        <h3 className="mt-8 font-display text-xl font-semibold">Portfolio repository</h3>
-        <motion.a
-          href={`${profile}/thuwan-sajin-dev`}
-          target="_blank"
-          rel="noreferrer"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-4 block rounded-2xl glass p-5 transition-all hover:-translate-y-0.5 hover:glow-ring"
-        >
-          <h4 className="flex items-center gap-2 text-sm font-semibold">
-            <Code2 aria-hidden="true" className="h-4 w-4 text-[var(--brand-cyan)]" />{" "}
-            thuwan-sajin-dev
-          </h4>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Source code for this developer portfolio.
-          </p>
-          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-            <span>TypeScript</span>
-            <Counts {...portfolioRepoStats} />
-          </div>
-        </motion.a>
+        <h3 className="mt-8 font-display text-xl font-semibold">Public Repositories</h3>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {publicRepositories.map((repo) => (
+            <motion.a
+              key={repo.name}
+              href={`${profile}/${repo.name}`}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="block rounded-2xl glass p-5 transition-all hover:-translate-y-0.5 hover:glow-ring"
+            >
+              <h4 className="flex items-center gap-2 text-sm font-semibold">
+                <Code2 aria-hidden="true" className="h-4 w-4 text-[var(--brand-cyan)]" />{" "}
+                {repo.name}
+              </h4>
+              <p className="mt-1 text-sm text-muted-foreground">{repo.description}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+                <span>{repo.language}</span>
+                <Counts stars={repo.stars} forks={repo.forks} />
+              </div>
+            </motion.a>
+          ))}
+        </div>
       </div>
     </section>
   );
