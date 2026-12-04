@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Mail, Github, Linkedin, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, Award, Download, Mail, Github, Linkedin, MapPin, Sparkles } from "lucide-react";
 
 const GITHUB_URL = "https://github.com/Axel200110";
 const LINKEDIN_URL = "https://www.linkedin.com/in/thuwan-dev/";
@@ -89,6 +89,10 @@ export function Hero() {
           <p className="mt-4 text-lg sm:text-xl text-muted-foreground md:text-2xl">
             Full Stack Developer
           </p>
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-400/15 px-4 py-2 text-sm font-semibold text-amber-900 dark:text-amber-200">
+            <Award aria-hidden="true" className="h-4 w-4 shrink-0" />
+            First Class Honours
+          </div>
 
           <div className="mt-4 flex h-8 items-center gap-2 font-mono text-sm sm:text-base md:text-lg min-w-0">
             <Sparkles className="h-4 w-4 shrink-0 text-[var(--brand-cyan)]" />
