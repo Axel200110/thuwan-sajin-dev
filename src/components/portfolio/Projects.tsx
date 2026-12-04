@@ -103,26 +103,24 @@ const PROJECTS: Project[] = [
     source: "https://github.com/Axel200110/AESTHETIC",
   },
   {
-    title: "Student Management System",
-    description: "Full-stack platform for managing student records, enrollment, and grading.",
-    tech: ["React", "Node.js", "MongoDB"],
-    features: [
-      "Student registration",
-      "Course enrollment",
-      "Grade management",
-      "Dashboard analytics",
-    ],
+    title: "Attendly",
+    demoUrl: "https://attendly-bcy.pages.dev/",
+    demoLabel: "Explore Web Demo",
+    description: "A smart attendance app with an Android experience and a responsive teacher web dashboard.",
+    tech: ["Expo", "TypeScript", "Supabase", "Cloudflare Pages"],
+    features: ["QR attendance", "Teacher and student views", "Class schedules", "CSV reports"],
     category: "Web",
     gradient: "from-sky-500/40 via-blue-500/30 to-indigo-500/40",
     emoji: "🎓",
   },
   {
-    title: "eLearning Platform",
-    description:
-      "Online learning system with courses, quizzes, certificates and progress tracking.",
-    tech: ["PHP", "MySQL"],
-    features: ["Video lessons", "Quiz system", "Certificates", "Progress tracking"],
-    category: "Web",
+    title: "MindVault AI",
+    demoUrl: "/demos/mindvault-ai-demo.mp4",
+    demoLabel: "Watch App Demo",
+    description: "An offline-first mobile knowledge vault for notes, documents, voice memos, and study tools.",
+    tech: ["React Native", "Expo", "SQLite", "FastAPI", "Gemini"],
+    features: ["Note vault", "PDF library", "Voice memos", "Flashcards"],
+    category: "Mobile",
     gradient: "from-emerald-500/40 via-teal-500/30 to-cyan-500/40",
     emoji: "📚",
   },
@@ -154,10 +152,88 @@ const PROJECTS: Project[] = [
   },
 ];
 
+type MoreProject = Pick<Project, "title" | "description" | "tech" | "category">;
+
+const MORE_PROJECTS: MoreProject[] = [
+  {
+    title: "SpendWise",
+    description: "Offline expense tracker with budgets, receipt photos, exports, and an English–Sinhala interface.",
+    tech: ["Expo", "SQLite"],
+    category: "Mobile",
+  },
+  {
+    title: "TaskFlow Pro",
+    description: "Task manager with recurring tasks, calendar views, a focus timer, and progress analytics.",
+    tech: ["Expo", "SQLite"],
+    category: "Mobile",
+  },
+  {
+    title: "SubWatch",
+    description: "Subscription tracker with a payment calendar, renewal reminders, and currency-specific analytics.",
+    tech: ["React Native", "Supabase"],
+    category: "Mobile",
+  },
+  {
+    title: "Routiva",
+    description: "Offline habit tracker with daily check-ins, streak badges, activity charts, and reminders.",
+    tech: ["Expo", "SQLite"],
+    category: "Mobile",
+  },
+  {
+    title: "Toolora",
+    description: "Utility app that brings offline tools, online tools, and optional AI workflows together.",
+    tech: ["React Native", "Supabase"],
+    category: "Mobile",
+  },
+  {
+    title: "NexaPulse",
+    description: "Network diagnostics app with HTTP and DNS tools, capability labels, and local run history.",
+    tech: ["Expo", "SQLite"],
+    category: "Mobile",
+  },
+  {
+    title: "CVMate AI",
+    description: "Offline resume builder with editable sections, design templates, preview, and PDF export.",
+    tech: ["React Native", "SQLite"],
+    category: "Mobile",
+  },
+  {
+    title: "Yamu Bus Finder",
+    description: "Sri Lankan bus route prototype with bilingual stop search, transfers, maps, and saved journeys.",
+    tech: ["React Native", "Expo"],
+    category: "Mobile",
+  },
+  {
+    title: "ClipVault",
+    description: "Mobile downloader with link previews, media queues, and local playback for supported sources.",
+    tech: ["Expo", "Node.js"],
+    category: "Mobile",
+  },
+  {
+    title: "MiniSite",
+    description: "Mobile and web builder for personal pages with templates, live preview, and publishing controls.",
+    tech: ["Expo", "Vite", "Supabase"],
+    category: "Web",
+  },
+  {
+    title: "CineSuggest",
+    description: "Movie discovery prototype combining TMDb data, AI recommendations, and community feedback.",
+    tech: ["Next.js", "Go", "MongoDB", "Python"],
+    category: "Web",
+  },
+  {
+    title: "Nena Petha",
+    description: "School learning system with administrator, teacher, and student workflows backed by MySQL.",
+    tech: ["PHP", "MySQL"],
+    category: "Web",
+  },
+];
+
 const FILTERS = ["All", "Web", "Mobile", "Research"] as const;
 
 export function Projects() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+  const [showMore, setShowMore] = useState(false);
   const list = useMemo(
     () => (filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
     [filter],
@@ -259,6 +335,50 @@ export function Projects() {
             ))}
           </AnimatePresence>
         </div>
+
+        <div className="mt-12 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowMore((value) => !value)}
+            aria-expanded={showMore}
+            aria-controls="more-projects"
+            className="rounded-xl bg-gradient-brand px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-105"
+          >
+            {showMore ? "Show Fewer Projects" : "More Projects (" + MORE_PROJECTS.length + ")"}
+          </button>
+        </div>
+
+        {showMore && (
+          <div id="more-projects" className="mt-10">
+            <h3 className="font-display text-2xl font-semibold">More GitHub Projects</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              More projects from my GitHub. Their source repositories are private.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {MORE_PROJECTS.map((p) => (
+                <article key={p.title} className="rounded-2xl glass p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h4 className="font-display text-lg font-semibold">{p.title}</h4>
+                    <span className="rounded-full border border-white/10 px-2 py-0.5 text-xs text-muted-foreground">
+                      {p.category}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {p.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-xs"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
