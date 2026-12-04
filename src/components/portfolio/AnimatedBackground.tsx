@@ -57,8 +57,8 @@ export function AnimatedBackground() {
     function draw() {
       ctx.clearRect(0, 0, W, H);
       const light = document.documentElement.classList.contains("light");
-      const lineColor = light ? "100,120,220" : "140,120,255";
-      const dotColor = light ? "90,100,200" : "180,160,255";
+      const lineColor = light ? "40,135,105" : "68,192,146";
+      const dotColor = light ? "37,123,91" : "130,224,180";
 
       for (const d of dots) {
         d.x += d.vx;
@@ -111,7 +111,7 @@ export function AnimatedBackground() {
     return (
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         {/* Crisp white base */}
-        <div className="absolute inset-0 bg-[oklch(0.97_0.005_250)]" />
+        <div className="absolute inset-0 bg-background" />
 
         {/* Soft pastel aurora — very low opacity */}
         <div
@@ -119,11 +119,11 @@ export function AnimatedBackground() {
           style={{
             background: `
               radial-gradient(ellipse 100% 60% at 10% 5%,
-                oklch(0.75 0.12 270 / 20%) 0%, transparent 65%),
+                oklch(0.75 0.12 157 / 20%) 0%, transparent 65%),
               radial-gradient(ellipse 80% 55% at 90% 15%,
-                oklch(0.72 0.14 305 / 16%) 0%, transparent 60%),
+                oklch(0.72 0.14 145 / 16%) 0%, transparent 60%),
               radial-gradient(ellipse 70% 50% at 50% 100%,
-                oklch(0.80 0.10 195 / 14%) 0%, transparent 55%)
+                oklch(0.80 0.1 170 / 14%) 0%, transparent 55%)
             `,
           }}
         />
@@ -132,7 +132,7 @@ export function AnimatedBackground() {
         <div
           className="absolute -top-[25%] -left-[15%] w-[70%] h-[70%] rounded-full"
           style={{
-            background: "radial-gradient(ellipse, oklch(0.78 0.12 270 / 18%) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, oklch(0.78 0.12 157 / 18%) 0%, transparent 70%)",
             animation: "aurora-drift-1 20s ease-in-out infinite alternate",
             filter: "blur(50px)",
           }}
@@ -140,7 +140,7 @@ export function AnimatedBackground() {
         <div
           className="absolute -bottom-[15%] -right-[10%] w-[60%] h-[60%] rounded-full"
           style={{
-            background: "radial-gradient(ellipse, oklch(0.76 0.13 305 / 14%) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, oklch(0.76 0.13 145 / 14%) 0%, transparent 70%)",
             animation: "aurora-drift-2 25s ease-in-out infinite alternate",
             filter: "blur(60px)",
           }}
@@ -151,7 +151,7 @@ export function AnimatedBackground() {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(circle, oklch(0.60 0.08 265 / 35%) 1px, transparent 1px)",
+              "radial-gradient(circle, oklch(0.60 0.08 161 / 35%) 1px, transparent 1px)",
             backgroundSize: "32px 32px",
             maskImage: "radial-gradient(ellipse 90% 90% at 50% 50%, black 30%, transparent 100%)",
             WebkitMaskImage:
@@ -168,7 +168,7 @@ export function AnimatedBackground() {
           style={{
             background: `repeating-linear-gradient(
               -55deg, transparent, transparent 60px,
-              oklch(0.40 0.10 265) 60px, oklch(0.40 0.10 265) 61px
+              oklch(0.40 0.1 161) 60px, oklch(0.40 0.1 161) 61px
             )`,
           }}
         />
@@ -178,7 +178,7 @@ export function AnimatedBackground() {
           className="absolute top-0 inset-x-0 h-px"
           style={{
             background:
-              "linear-gradient(90deg, transparent, oklch(0.65 0.18 270 / 35%), oklch(0.60 0.20 305 / 30%), transparent)",
+              "linear-gradient(90deg, transparent, oklch(0.65 0.16 157 / 35%), oklch(0.60 0.16 145 / 30%), transparent)",
           }}
         />
 
@@ -187,7 +187,7 @@ export function AnimatedBackground() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, oklch(0.88 0.01 265 / 50%) 100%)",
+              "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, oklch(0.88 0.01 161 / 50%) 100%)",
           }}
         />
 
@@ -202,7 +202,7 @@ export function AnimatedBackground() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {/* Deep base */}
-      <div className="absolute inset-0 bg-[oklch(0.13_0.018_265)]" />
+      <div className="absolute inset-0 bg-background" />
 
       {/* Aurora bands */}
       <div
@@ -210,11 +210,11 @@ export function AnimatedBackground() {
         style={{
           background: `
             radial-gradient(ellipse 120% 60% at 15% 10%,
-              oklch(0.45 0.22 270 / 28%) 0%, transparent 65%),
+              oklch(0.45 0.16 157 / 28%) 0%, transparent 65%),
             radial-gradient(ellipse 90% 70% at 85% 20%,
-              oklch(0.42 0.24 305 / 22%) 0%, transparent 60%),
+              oklch(0.42 0.16 145 / 22%) 0%, transparent 60%),
             radial-gradient(ellipse 80% 50% at 50% 95%,
-              oklch(0.55 0.18 195 / 18%) 0%, transparent 55%)
+              oklch(0.55 0.16 170 / 18%) 0%, transparent 55%)
           `,
         }}
       />
@@ -225,7 +225,7 @@ export function AnimatedBackground() {
         style={{
           background: `repeating-linear-gradient(
             -55deg, transparent, transparent 80px,
-            oklch(0.75 0.08 265 / 60%) 80px, oklch(0.75 0.08 265 / 60%) 81px
+            oklch(0.75 0.08 161 / 60%) 80px, oklch(0.75 0.08 161 / 60%) 81px
           )`,
         }}
       />
@@ -234,7 +234,7 @@ export function AnimatedBackground() {
       <div
         className="absolute -top-[30%] -left-[20%] w-[80%] h-[80%] rounded-full"
         style={{
-          background: "radial-gradient(ellipse, oklch(0.50 0.25 270 / 18%) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse, oklch(0.50 0.16 157 / 18%) 0%, transparent 70%)",
           animation: "aurora-drift-1 18s ease-in-out infinite alternate",
           filter: "blur(40px)",
         }}
@@ -242,7 +242,7 @@ export function AnimatedBackground() {
       <div
         className="absolute -bottom-[20%] -right-[15%] w-[70%] h-[70%] rounded-full"
         style={{
-          background: "radial-gradient(ellipse, oklch(0.48 0.26 305 / 15%) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse, oklch(0.48 0.16 145 / 15%) 0%, transparent 70%)",
           animation: "aurora-drift-2 22s ease-in-out infinite alternate",
           filter: "blur(50px)",
         }}
@@ -250,7 +250,7 @@ export function AnimatedBackground() {
       <div
         className="absolute top-[40%] left-[30%] w-[50%] h-[50%] rounded-full"
         style={{
-          background: "radial-gradient(ellipse, oklch(0.60 0.18 195 / 12%) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse, oklch(0.60 0.16 170 / 12%) 0%, transparent 70%)",
           animation: "aurora-drift-3 26s ease-in-out infinite alternate",
           filter: "blur(60px)",
         }}
@@ -263,7 +263,7 @@ export function AnimatedBackground() {
       <div
         className="absolute inset-0 opacity-[0.18]"
         style={{
-          backgroundImage: "radial-gradient(circle, oklch(0.75 0.05 265) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(circle, oklch(0.75 0.05 161) 1px, transparent 1px)",
           backgroundSize: "36px 36px",
           maskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%)",
           WebkitMaskImage:
@@ -276,7 +276,7 @@ export function AnimatedBackground() {
         className="absolute top-0 inset-x-0 h-px"
         style={{
           background:
-            "linear-gradient(90deg, transparent, oklch(0.65 0.22 270 / 40%), oklch(0.60 0.24 305 / 35%), transparent)",
+            "linear-gradient(90deg, transparent, oklch(0.65 0.16 157 / 40%), oklch(0.60 0.16 145 / 35%), transparent)",
         }}
       />
 
@@ -285,7 +285,7 @@ export function AnimatedBackground() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, oklch(0.10 0.02 265 / 60%) 100%)",
+            "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, oklch(0.10 0.02 161 / 60%) 100%)",
         }}
       />
 

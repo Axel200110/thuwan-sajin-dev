@@ -40,7 +40,7 @@ export function Projects() {
           ))}
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => (
               <motion.article
@@ -53,10 +53,10 @@ export function Projects() {
                 className="group relative overflow-hidden rounded-2xl glass transition-all hover:-translate-y-1 hover:glow-ring"
               >
                 <div
-                  className={`relative aspect-[16/9] overflow-hidden bg-gradient-to-br ${p.gradient}`}
+                  className={`relative h-24 sm:h-28 overflow-hidden bg-gradient-to-br ${p.gradient}`}
                 >
                   <div className="absolute inset-0 bg-grid opacity-50" />
-                  <div className="absolute inset-0 grid place-items-center text-6xl opacity-90 transition-transform duration-700 group-hover:scale-110">
+                  <div className="absolute inset-0 grid place-items-center text-4xl opacity-90 transition-transform duration-700 group-hover:scale-110">
                     {p.emoji}
                   </div>
                   <div className="absolute left-3 top-3 rounded-full glass-strong px-2.5 py-1 text-xs">
@@ -64,11 +64,11 @@ export function Projects() {
                   </div>
                 </div>
 
-                <div className="p-6">
+                <div className="p-4 sm:p-5">
                   <h3 className="font-display text-xl font-semibold">{p.title}</h3>
                   <p className="mt-1.5 text-sm text-muted-foreground">{p.description}</p>
 
-                  <ul className="mt-4 grid grid-cols-2 gap-1.5 text-xs text-muted-foreground">
+                  <ul className="mt-3 grid grid-cols-2 gap-1.5 text-xs text-muted-foreground">
                     {p.features.map((f) => (
                       <li key={f} className="flex items-center gap-1.5">
                         <span className="h-1 w-1 rounded-full bg-gradient-brand" /> {f}
@@ -76,7 +76,7 @@ export function Projects() {
                     ))}
                   </ul>
 
-                  <div className="mt-5 flex flex-wrap gap-1.5">
+                  <div className="mt-3 flex flex-wrap gap-1.5">
                     {p.tech.map((t) => (
                       <span
                         key={t}
@@ -93,7 +93,7 @@ export function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${p.demoLabel ?? "Live Demo"} for ${p.title} (opens in a new tab)`}
-                      className="mt-5 inline-flex items-center rounded-lg bg-gradient-brand px-3 py-1.5 text-xs text-primary-foreground transition-transform hover:scale-105"
+                      className="mt-3 inline-flex items-center rounded-lg bg-gradient-brand px-3 py-1.5 text-xs text-primary-foreground transition-transform hover:scale-105"
                     >
                       {p.demoLabel ?? "Live Demo"}
                     </a>
@@ -101,7 +101,7 @@ export function Projects() {
                   {p.source && (
                     <a
                       href={p.source}
-                      className="mt-5 inline-flex items-center gap-1.5 rounded-lg glass px-3 py-1.5 text-xs transition-colors hover:bg-white/10"
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-lg glass px-3 py-1.5 text-xs transition-colors hover:bg-white/10"
                     >
                       <Github className="h-3.5 w-3.5" /> GitHub
                     </a>
@@ -132,7 +132,7 @@ export function Projects() {
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {MORE_PROJECTS.map((p) => (
-                <article key={p.title} className="rounded-2xl glass p-5">
+                <article key={p.title} className="rounded-2xl glass p-4">
                   <div className="flex items-start justify-between gap-3">
                     <h4 className="font-display text-lg font-semibold">{p.title}</h4>
                     <span className="rounded-full border border-white/10 px-2 py-0.5 text-xs text-muted-foreground">

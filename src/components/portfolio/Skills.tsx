@@ -94,7 +94,7 @@ export function Skills() {
           title="My Tech Stack"
           description="Self-assessed skill levels across the technologies and practices I use."
         />
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {groups.map((group, index) => (
             <motion.div
               key={group.title}
@@ -102,9 +102,9 @@ export function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="rounded-2xl glass p-6 transition-all hover:-translate-y-1 hover:glow-ring"
+              className="rounded-2xl glass p-4 sm:p-5 transition-all hover:-translate-y-1 hover:glow-ring"
             >
-              <div className="mb-5 flex items-center gap-3">
+              <div className="mb-4 flex items-center gap-3">
                 <div
                   className={`grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br ${group.color} text-white shadow-md`}
                 >
@@ -112,7 +112,7 @@ export function Skills() {
                 </div>
                 <h3 className="font-display text-xl font-semibold">{group.title}</h3>
               </div>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {Object.entries(group.skills).map(([skill, level]) => (
                   <div key={skill}>
                     <div className="mb-1 flex justify-between gap-3 text-sm">

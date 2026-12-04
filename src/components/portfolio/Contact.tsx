@@ -50,7 +50,7 @@ export function Contact() {
             viewport={{ once: true }}
             method="post"
             action={`https://formsubmit.co/${EMAIL}`}
-            className="space-y-4 rounded-2xl glass p-6 md:col-span-3"
+            className="space-y-4 rounded-2xl glass p-4 sm:p-5 md:col-span-3"
           >
             <input type="hidden" name="_next" value={FORM_RETURN_URL} />
             <input type="hidden" name="_subject" value="New portfolio message" />
