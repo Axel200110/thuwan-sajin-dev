@@ -104,14 +104,14 @@ export function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="group relative overflow-hidden rounded-2xl glass p-5 transition-all lg:flex lg:flex-col lg:items-center lg:justify-center lg:text-center hover:-translate-y-1 hover:glow-ring"
+                className="group rounded-2xl glass p-5 transition-[transform,box-shadow] lg:flex lg:flex-col lg:items-center lg:justify-center lg:text-center hover:-translate-y-1 hover:glow-ring"
               >
-                <div
-                  className="absolute inset-0 -z-10 opacity-0 transition-opacity group-hover:opacity-100"
-                  style={{ background: "var(--gradient-primary)", filter: "blur(40px)" }}
-                />
-                <div className="text-3xl font-bold text-gradient">{s.value}</div>
-                <div className="mt-1 text-sm text-muted-foreground">{s.label}</div>
+                <div className="text-3xl font-bold text-gradient group-hover:text-foreground group-active:text-foreground">
+                  {s.value}
+                </div>
+                <div className="mt-1 text-sm text-muted-foreground group-hover:text-foreground group-active:text-foreground">
+                  {s.label}
+                </div>
               </motion.div>
             ))}
             <a
