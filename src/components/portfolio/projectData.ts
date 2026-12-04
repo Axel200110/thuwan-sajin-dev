@@ -21,7 +21,7 @@ export const PROJECTS: Project[] = [
     tech: ["React", "Electron", "Express", "SQLite"],
     features: ["Offline checkout", "Two-way sync", "Credit settlement", "Refund tracking"],
     category: "Web",
-    gradient: "from-emerald-500/35 via-teal-500/20 to-lime-500/15",
+    gradient: "from-emerald-600/15 via-teal-600/10 to-emerald-900/5",
     emoji: "🧾",
   },
   {
@@ -33,7 +33,7 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "scikit-learn", "Expo", "SQLite"],
     features: ["Nine ML models", "Two baselines", "Time-based validation", "Area-level forecasts"],
     category: "Research",
-    gradient: "from-teal-500/35 via-emerald-500/20 to-green-500/15",
+    gradient: "from-teal-600/15 via-emerald-600/10 to-teal-900/5",
     emoji: "📊",
   },
   {
@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
       "Moderator dashboard",
     ],
     category: "Mobile",
-    gradient: "from-lime-500/25 via-green-500/20 to-teal-500/20",
+    gradient: "from-green-600/15 via-emerald-600/10 to-teal-900/5",
     emoji: "🤝",
   },
   {
@@ -61,7 +61,7 @@ export const PROJECTS: Project[] = [
     tech: ["Expo", "FastAPI", "Firestore", "Gemini"],
     features: ["PDF questions", "Page references", "Saved study packs", "Quiz progress"],
     category: "Mobile",
-    gradient: "from-emerald-500/35 via-teal-500/20 to-lime-500/15",
+    gradient: "from-emerald-600/15 via-teal-600/10 to-emerald-900/5",
     emoji: "📖",
   },
   {
@@ -77,7 +77,7 @@ export const PROJECTS: Project[] = [
       "Notification preferences",
     ],
     category: "Web",
-    gradient: "from-teal-500/35 via-emerald-500/20 to-green-500/15",
+    gradient: "from-teal-600/15 via-emerald-600/10 to-teal-900/5",
     emoji: "🗺️",
   },
   {
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
       "Document-based AI tutor",
     ],
     category: "Web",
-    gradient: "from-lime-500/25 via-green-500/20 to-teal-500/20",
+    gradient: "from-green-600/15 via-emerald-600/10 to-teal-900/5",
     emoji: "🎒",
   },
   {
@@ -110,7 +110,7 @@ export const PROJECTS: Project[] = [
       "Feature importance",
     ],
     category: "Research",
-    gradient: "from-emerald-500/35 via-teal-500/20 to-lime-500/15",
+    gradient: "from-emerald-600/15 via-teal-600/10 to-emerald-900/5",
     emoji: "📈",
   },
   {
@@ -121,7 +121,7 @@ export const PROJECTS: Project[] = [
     tech: ["JavaScript", "Chart.js", "Supabase"],
     features: ["Weighted criteria", "Performer rankings", "Judge consistency", "Event management"],
     category: "Research",
-    gradient: "from-teal-500/35 via-emerald-500/20 to-green-500/15",
+    gradient: "from-teal-600/15 via-emerald-600/10 to-teal-900/5",
     emoji: "🏅",
     source: "https://github.com/Axel200110/AESTHETIC",
   },
@@ -134,7 +134,7 @@ export const PROJECTS: Project[] = [
     tech: ["Expo", "TypeScript", "Supabase", "Cloudflare Pages"],
     features: ["QR attendance", "Teacher and student views", "Class schedules", "CSV reports"],
     category: "Web",
-    gradient: "from-lime-500/25 via-green-500/20 to-teal-500/20",
+    gradient: "from-green-600/15 via-emerald-600/10 to-teal-900/5",
     emoji: "🎓",
   },
   {
@@ -146,7 +146,7 @@ export const PROJECTS: Project[] = [
     tech: ["React Native", "Expo", "SQLite", "FastAPI", "Gemini"],
     features: ["Note vault", "PDF library", "Voice memos", "Flashcards"],
     category: "Mobile",
-    gradient: "from-emerald-500/35 via-teal-500/20 to-lime-500/15",
+    gradient: "from-emerald-600/15 via-teal-600/10 to-emerald-900/5",
     emoji: "📚",
   },
   {
@@ -162,7 +162,7 @@ export const PROJECTS: Project[] = [
       "Comments and reviews",
     ],
     category: "Web",
-    gradient: "from-teal-500/35 via-emerald-500/20 to-green-500/15",
+    gradient: "from-teal-600/15 via-emerald-600/10 to-teal-900/5",
     emoji: "🎬",
   },
   {
@@ -179,7 +179,7 @@ export const PROJECTS: Project[] = [
       "Simple navigation",
     ],
     category: "Mobile",
-    gradient: "from-lime-500/25 via-green-500/20 to-teal-500/20",
+    gradient: "from-green-600/15 via-emerald-600/10 to-teal-900/5",
     emoji: "🧠",
   },
 ];
