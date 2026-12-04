@@ -8,19 +8,9 @@ const ITEMS = [
     text: "Built practical web solutions during a six-month internship and strengthened full-stack development skills.",
   },
   {
-    year: "2024",
-    title: "Student Management System",
-    text: "Developed a full-stack platform for student records, enrollment, grading, and administrative workflows.",
-  },
-  {
     year: "2025",
     title: "GPA Calculator Mobile App",
     text: "Created a React Native app for GPA and CGPA calculations with a clean mobile-first experience.",
-  },
-  {
-    year: "2025",
-    title: "eLearning Platform",
-    text: "Built an online learning system with courses, quizzes, certificates, and progress tracking.",
   },
   {
     year: "2025",
@@ -31,6 +21,16 @@ const ITEMS = [
     year: "2025",
     title: "MCQ Learning App and Medalist Recommendation System",
     text: "Delivered an educational mobile app and a research-based recommendation system for achievement analysis.",
+  },
+  {
+    year: "Recent",
+    title: "Attendly",
+    text: "Built a smart attendance app with a responsive teacher dashboard, student views, QR sessions, and reports.",
+  },
+  {
+    year: "Recent",
+    title: "MindVault AI",
+    text: "Created a mobile knowledge vault for notes, documents, voice memos, and study workflows.",
   },
 ];
 
